@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOMA Arquitectos</title>
+<meta name="claude:search" content="Sitio web bilingüe, en español e inglés, de un despacho de arquitectos en Cabo San Lucas: portada verde con el logotipo, cifras del despacho, nueve servicios de arquitectura y construcción, proyectos, asistente virtual de preguntas frecuentes, proyecto destacado con galería, equipo y contacto con horarios. Estilo sobrio de desarrolladora residencial de lujo, en verde olivo y tonos piedra, con tipografía serif fina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sobria, elegante, mucho aire: desarrolladora residencial de alta gama
+   IDEA   la carpeta de un despacho: portada verde con el sello, índice de obras, ficha técnica, directorio
+   PICTURE la portada verde de NOMA con su logotipo a sangre completa
+   COLOUR verde olivo de noma como campo dominante, piedra clara de soporte, arena como acento
+   TYPE   Cormorant (como las láminas de noma) + Jost
+   LAYOUT portada a todo el ancho; bandas completas alternando olivo y piedra; móvil apilado */
+:root{color-scheme:light dark;--olive:#4a4e3b;--olive2:#3d4131;--cover:#34392a;--stone:light-dark(#efebe3,#24261d);--paper:light-dark(#f7f4ee,#1b1c16);--ink:light-dark(#2b2c24,#ece7dc);--soft:light-dark(#5f604f,#b9b4a6);--sand:#c9b394;--line:light-dark(#d8d1c3,#3b3d31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-lang=es] .en,html[data-lang=en] .es{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16.5px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:300;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:25px;font-weight:400}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--olive);color:#efe9dd}
+.dark .muted{color:#c9c4b4}
+.muted{color:var(--soft)}
+.stone{background:var(--stone)}
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:44px}
+.head2 p{margin:0}
+
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px max(5vw,16px);color:#f3eee4;transition:background .4s}
+header.solid{background:color-mix(in srgb,var(--olive2) 94%,transparent);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand span{font:400 15px/1 Cormorant,serif;letter-spacing:.4em}
+.right{display:flex;align-items:center;gap:18px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:14px}
+nav a{text-decoration:none;padding:10px 0;opacity:.9}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:6px}
+nav a.pill{border:1px solid #f3eee480;border-radius:999px;padding:9px 18px}
+nav a.pill:hover{background:#f3eee4;color:var(--olive2);text-decoration:none}
+.lang{display:flex;border:1px solid #f3eee480;border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:inherit;font:500 13px Jost,sans-serif;padding:0 12px;min-height:38px;cursor:pointer;opacity:.75}
+.lang button[aria-pressed=true]{background:#f3eee4;color:var(--olive2);opacity:1}
+.menu{display:none;background:none;border:1px solid #f3eee480;color:inherit;font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+
+.hero{background:var(--cover);color:#f3eee4;padding-top:64px}
+.hero .pic{position:relative;aspect-ratio:1886/535;min-height:240px;overflow:hidden}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:breathe 1.2s ease-out both}
+.hero .pic::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(180deg,#34392a00,var(--cover))}
+.hero .in{position:relative;text-align:center;padding:clamp(16px,2.5vw,36px) max(5vw,16px) clamp(48px,6vw,80px);max-width:880px;margin:0 auto}
+.hero h1{font-size:clamp(26px,3vw,38px);font-weight:300}
+.hero p{margin:12px auto 0;color:#e2dccd;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .cta{justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:15px;transition:background .25s,color .25s;white-space:nowrap}
+.btn.fill{background:#f3eee4;color:var(--olive2);border-color:#f3eee4}
+.btn:hover,.btn:focus-visible{background:#f3eee4;color:var(--olive2)}
+@keyframes breathe{from{opacity:.4}to{opacity:1}}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.intro .lead{font:300 clamp(24px,2.6vw,32px)/1.3 Cormorant,serif;max-width:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:56px}
+.stats div{padding:22px 16px 0 0}
+.stats b{display:block;font:300 clamp(40px,5vw,64px)/1 Cormorant,serif;white-space:nowrap}
+.stats small{font-size:14px;color:var(--soft)}
+.visit{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:8px}
+
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #efe9dd33}
+.svc article{padding:30px 28px 30px 0;border-bottom:1px solid #efe9dd33}
+.svc article:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid #efe9dd33}
+.svc h3{margin-bottom:10px}
+.svc p{font-size:15px;color:#d6d0c1;margin:0}
+
+.process{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:stretch}
+.process figure{margin:0;position:relative;min-height:420px}
+.process figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;margin:28px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font:300 28px/1 Cormorant,serif;color:var(--sand)}
+.steps b{font-weight:500}
+.steps span span{display:block;color:var(--soft);font-size:15px}
+
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.pcard{display:flex;flex-direction:column}
+.pcard .ph{aspect-ratio:4/3;background:linear-gradient(135deg,color-mix(in srgb,var(--olive) 85%,#000),var(--olive));display:grid;place-items:center;overflow:hidden;position:relative}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pcard:hover .ph img{transform:scale(1.04)}
+.pcard .ph .ini{font:300 64px/1 Cormorant,serif;color:#efe9dd55}
+.pcard .tag{font-size:13.5px;color:var(--soft);margin-top:16px}
+.pcard h3{margin:4px 0 8px}
+.pcard p{font-size:15px;color:var(--soft);margin:0}
+
+.proj-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #efe9dd40;margin:0}
+.sheet div{padding:14px 10px 14px 0;border-bottom:1px solid #efe9dd40}
+.sheet dt{font-size:13.5px;color:#c9c4b4}
+.sheet dd{margin:2px 0 0;font:400 22px/1.2 Cormorant,serif}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78vw,720px);margin:0;scroll-snap-align:start}
+.gal figure.tall{flex-basis:min(48vw,300px)}
+.gal img{width:100%;height:clamp(240px,40vw,460px);object-fit:cover}
+.gal figcaption{font-size:14px;color:#c9c4b4;padding-top:10px}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid #efe9dd80;background:none;color:#efe9dd;font-size:20px;cursor:pointer}
+.galnav button:hover,.galnav button:focus-visible{background:#efe9dd;color:var(--olive2)}
+.pay{margin-top:56px}
+.bar{display:flex;height:54px;margin-top:18px;border:1px solid #efe9dd40}
+.bar div{display:flex;align-items:center;justify-content:center;border-right:1px solid #efe9dd40;font:400 20px Cormorant,serif;white-space:nowrap}
+.bar div:first-child{background:#c9b39433}
+.bar div:last-child{border-right:0}
+.paylist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px;font-size:13.5px;color:#d6d0c1}
+.paylist b{display:block;color:#efe9dd;font-weight:500}
+.credit{font-size:13.5px;color:#bdb8a8;margin-top:30px}
+
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.team .ph{aspect-ratio:9/20;background:linear-gradient(160deg,var(--stone),color-mix(in srgb,var(--sand) 40%,var(--stone)));display:grid;place-items:center;overflow:hidden;margin-bottom:16px}
+.team .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1)}
+.team .ph .ini{font:300 54px/1 Cormorant,serif;color:var(--soft)}
+.team h3{font-size:22px;margin-bottom:6px}
+.team .role{font-weight:500;font-size:14.5px;display:block}
+.team small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.group{margin-top:clamp(28px,4vw,48px)}
+.group img{width:100%;height:auto}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);padding:24px;background:var(--paper)}
+.card .k{color:var(--soft);font-size:14px;margin:0 0 6px}
+.card .v{font:400 23px/1.25 Cormorant,serif;margin:0;overflow-wrap:anywhere}
+.card .v a{text-decoration:none}
+.card .v a:hover{text-decoration:underline}
+.hours{display:grid;grid-template-columns:auto auto;gap:2px 16px;font-size:15px;margin:0}
+.hours dd{margin:0;white-space:nowrap}
+.cbtn{color:var(--olive);border-color:var(--olive)}
+.cbtn.fill{background:var(--olive);color:#f3eee4}
+.cbtn:hover,.cbtn:focus-visible{background:var(--olive2);color:#f3eee4;border-color:var(--olive2)}
+:root[data-theme=dark] .cbtn:not(.fill){color:#efe9dd;border-color:#efe9dd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cbtn:not(.fill){color:#efe9dd;border-color:#efe9dd}}
+
+footer{background:var(--olive2);color:#d6d0c1;padding:48px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer img{height:72px;width:auto}
+
+@media(max-width:1000px){
+ .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .svc article:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+ .svc article:nth-child(even){padding-left:28px;border-left:1px solid #efe9dd33}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .intro,.process,.proj-top,.contact,.head2{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .paylist{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .process figure{min-height:300px;order:-1}
+}
+@media(max-width:960px){
+ .menu{display:inline-flex}
+ header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;background:var(--olive2);padding:8px max(5vw,16px) 18px}
+ header nav.open{display:flex}
+ header{background:color-mix(in srgb,var(--olive2) 94%,transparent)}
+}
+@media(max-width:600px){
+ .svc{grid-template-columns:minmax(0,1fr)}
+ .svc article:nth-child(even){padding-left:0;border-left:0}
+ .team,.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pcard .ph{aspect-ratio:1}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .bar div{font-size:15px}
+ .brand span{display:none}
+}
+@media(max-width:420px){.pgrid{grid-template-columns:minmax(0,1fr)}.pcard .ph{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.hero .pic img{animation:none}html{scroll-behavior:auto}.pcard .ph img{transition:none}}
+.botbtn{position:fixed;right:max(2vw,16px);bottom:max(2vw,16px);z-index:30;display:flex;align-items:center;gap:10px;background:#0c0d0a;color:#f3eee4;border:1px solid #f3eee430;border-radius:999px;padding:8px 18px 8px 8px;font:400 15px Jost,sans-serif;cursor:pointer;box-shadow:0 6px 24px #0004}
+.botbtn img{width:36px;height:36px;border-radius:50%;background:var(--cover);padding:5px}
+.botbtn:hover,.botbtn:focus-visible{background:var(--olive2)}
+.botbtn[hidden]{display:none}
+.bot{position:fixed;right:max(2vw,16px);bottom:max(2vw,16px);z-index:31;width:min(420px,calc(100vw - 32px));height:min(640px,calc(100svh - 32px));display:none;flex-direction:column;background:#f4f5f3;color:#1f2420;border-radius:18px;overflow:hidden;box-shadow:0 14px 48px #0006}
+.bot.open{display:flex}
+.bot header{position:static;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0c0d0a;color:#f3eee4;backdrop-filter:none}
+.bot header img{width:40px;height:40px;border-radius:10px;background:var(--cover);padding:6px}
+.bot header b{display:block;font:500 20px/1.1 Cormorant,serif}
+.bot header small{display:block;font-size:12.5px;color:#c9c4b4}
+.bot header .x{margin-left:auto;background:none;border:1px solid #f3eee440;color:inherit;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.m.b{background:#fff;align-self:flex-start;border:1px solid #e3e5e1}
+.m.u{background:var(--olive);color:#f3eee4;align-self:flex-end}
+.m a{color:var(--olive);font-weight:500}
+.m.u a{color:#f3eee4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chips button{background:#fff;border:1px solid #cfd3cc;color:#1f2420;border-radius:999px;padding:7px 12px;font:400 13.5px Jost,sans-serif;cursor:pointer}
+.chips button:hover,.chips button:focus-visible{border-color:var(--olive);color:var(--olive)}
+.botform{display:flex;gap:8px;padding:12px;background:#0c0d0a}
+.botform input{flex:1;font:16px Jost,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#1f2420}
+.botform button{background:#b7c2bd;border:0;border-radius:12px;padding:0 16px;font:500 15px Jost,sans-serif;color:#0c0d0a;cursor:pointer;min-height:44px}
+.botform button:hover{background:#f3eee4}
+.botform textarea{flex:1;font:16px/1.4 Jost,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#1f2420;resize:none;max-height:120px}
+.botform button:disabled{opacity:.5;cursor:default}
+.botfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 14px 12px;background:#0c0d0a;color:#c9c4b4;font-size:12px}
+.botfoot button{background:none;border:0;color:#c9c4b4;font:12px Jost,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.bot .live{display:flex;align-items:center;gap:6px;margin-top:3px}
+.bot .live i{width:8px;height:8px;border-radius:50%;background:#2fbf71}
+.m.typing{color:#7b8078;font-style:italic}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="brand" href="#inicio" aria-label="NOMA Arquitectos"><img src="logo.png" alt="NOMA"><span><span class="es">ARQUITECTOS</span><span class="en">ARCHITECTS</span></span></a>
+  <div class="right">
+    <nav id="nav">
+      <a href="#despacho"><span class="es">Despacho</span><span class="en">Studio</span></a>
+      <a href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a>
+      <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#equipo"><span class="es">Equipo</span><span class="en">Team</span></a>
+      <a href="#asistente" data-bot><span class="es">Asistente virtual</span><span class="en">Virtual assistant</span></a>
+      <a class="pill" href="#contacto"><span class="es">Cotiza tu proyecto</span><span class="en">Get a quote</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="bES" aria-pressed="true">ES</button><button id="bEN" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="es">Menú</span><span class="en">Menu</span></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="pic"><img src="portada.jpg" alt="NOMA, despacho de arquitectos"></div>
+  <div class="in">
+    <h1><span class="es">Creemos en tus ideas y necesidades, y las volvemos realidad</span><span class="en">We turn your ideas and needs into reality</span></h1>
+    <p><span class="es">Arquitectura, renders, presupuestos y construcción en Cabo San Lucas.</span><span class="en">Architecture, renderings, cost estimates and construction in Cabo San Lucas.</span></p>
+    <div class="cta">
+      <a class="btn fill" href="#contacto"><span class="es">Cotiza tu proyecto</span><span class="en">Get a quote</span></a>
+      <a class="btn" href="#proyectos"><span class="es">Conoce nuestro trabajo</span><span class="en">Explore our work</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="despacho">
+  <div class="wrap">
+    <div class="intro">
+      <h2><span class="es">Visita nuestro despacho</span><span class="en">Visit our office</span></h2>
+      <div>
+        <p class="lead"><span class="es">Nos caracterizamos por atender las necesidades y los presupuestos de nuestros clientes. El confort y la profesionalidad están garantizados.</span><span class="en">We are committed to understanding and meeting the needs and budgets of our clients. Comfort, quality and professionalism are always guaranteed.</span></p>
+        <p class="muted"><span class="es">Diseñamos, presupuestamos y construimos vivienda, desarrollos residenciales y espacios comerciales en Los Cabos, con un solo equipo de principio a fin.</span><span class="en">We design, estimate and build homes, residential communities and commercial spaces in Los Cabos, with one team from start to finish.</span></p>
+        <div class="visit">
+          <a class="btn cbtn" href="https://maps.app.goo.gl/DdtNHDpn1DS3LCpv8?g_st=ac" target="_blank" rel="noopener"><span class="es">Cómo llegar</span><span class="en">Get directions</span></a>
+          <span class="muted"><span class="es">Lunes a viernes de 9:00 a 18:00</span><span class="en">Monday to Friday, 9:00 AM to 6:00 PM</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>+50M</b><small><span class="es">en inversiones desde 2024</span><span class="en">in investments since 2024</span></small></div>
+      <div><b>+50k</b><small><span class="es">metros cuadrados construidos</span><span class="en">square meters built</span></small></div>
+      <div><b>46</b><small><span class="es">proyectos desde 2024</span><span class="en">projects since 2024</span></small></div>
+      <div><b>+12</b><small><span class="es">empresas colaboradoras o afiliadas</span><span class="en">partner or affiliated companies</span></small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="servicios">
+  <div class="wrap">
+    <div class="head2">
+      <h2><span class="es">Servicios de arquitectura y construcción</span><span class="en">Architecture and construction services</span></h2>
+      <p class="muted"><span class="es">Cotiza tu proyecto con nosotros según tus necesidades. Contrata un servicio o acompáñate con nosotros de principio a fin.</span><span class="en">Tell us about your needs and we will prepare a proposal tailored to your project and budget, for one service or the whole process.</span></p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band stone" id="proyectos">
+  <div class="wrap">
+    <div class="head2">
+      <h2><span class="es">Conoce nuestro trabajo</span><span class="en">Explore our work</span></h2>
+      <p class="muted"><span class="es">Vivienda, desarrollos residenciales y comercio en Los Cabos, pensados para el paisaje desértico y costero de la región.</span><span class="en">Homes, residential communities and retail in Los Cabos, designed for the region's desert and coastal landscape.</span></p>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band dark" id="rolling-hills">
+  <div class="wrap">
+    <div class="proj-top">
+      <div>
+        <h2>Casa Rolling Hills</h2>
+        <p class="muted" style="margin-top:16px"><span class="es">Una casa de un nivel abierta al paisaje, con muros de piedra, pérgolas de madera y terrazas con cocina exterior. NOMA integró su presupuesto, programa de obra y calendario de estimaciones.</span><span class="en">A single-story home open to the landscape, with stone walls, timber pergolas and terraces with an outdoor kitchen. NOMA prepared its budget, construction schedule and progress payment plan.</span></p>
+      </div>
+      <dl class="sheet">
+        <div><dt><span class="es">Construcción</span><span class="en">Built area</span></dt><dd>144.9 m²</dd></div>
+        <div><dt><span class="es">Tipo</span><span class="en">Type</span></dt><dd><span class="es">Residencial</span><span class="en">Residential</span></dd></div>
+        <div><dt><span class="es">Espacios</span><span class="en">Spaces</span></dt><dd><span class="es">Recámara, sala, cocina</span><span class="en">Bedroom, living, kitchen</span></dd></div>
+        <div><dt><span class="es">Exteriores</span><span class="en">Outdoors</span></dt><dd><span class="es">2 terrazas</span><span class="en">2 terraces</span></dd></div>
+      </dl>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Casa Rolling Hills"></div>
+    <div class="galnav"><button id="prev" aria-label="←">←</button><button id="next" aria-label="→">→</button></div>
+    <div class="pay">
+      <h3><span class="es">Pagos por avance de obra</span><span class="en">Payments tied to construction progress</span></h3>
+      <p class="muted"><span class="es">Un anticipo y cinco estimaciones, cada una ligada a una etapa terminada.</span><span class="en">One down payment and five progress payments, each tied to a completed stage.</span></p>
+      <div class="bar" id="bar"></div>
+      <div class="paylist" id="paylist"></div>
+    </div>
+    <p class="credit"><span class="es">Renders y proyecto arquitectónico de Casa Rolling Hills: BLCKDSRT Studio. Presupuesto, programa de obra y estimaciones: NOMA.</span><span class="en">Casa Rolling Hills renderings and architectural design: BLCKDSRT Studio. Budget, construction schedule and progress payments: NOMA.</span></p>
+  </div>
+</section>
+
+<section class="band" id="proceso">
+  <div class="wrap process">
+    <figure><img src="aerea2.jpg" alt="" loading="lazy"></figure>
+    <div>
+      <h2><span class="es">Así hacemos un presupuesto</span><span class="en">How we build a cost estimate</span></h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band stone" id="equipo">
+  <div class="wrap">
+    <div class="head2">
+      <h2><span class="es">Nuestro equipo</span><span class="en">Our team</span></h2>
+      <p class="muted"><span class="es">Cinco arquitectos que diseñan, dibujan, presupuestan y supervisan cada proyecto de principio a fin.</span><span class="en">Five architects who design, draw, estimate and supervise every project from start to finish.</span></p>
+    </div>
+    <div class="team" id="team"></div>
+    <figure class="group" id="group" hidden><img src="equipo.jpg" alt="Equipo de NOMA Arquitectos" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" id="contacto">
+  <div class="wrap contact">
+    <div>
+      <h2><span class="es">Cuéntanos tus ideas</span><span class="en">Tell us about your ideas</span></h2>
+      <p class="muted" style="margin-top:16px"><span class="es">Mándanos tus planos, tu terreno o solo la idea. Te ayudamos a definir el proyecto y te damos un presupuesto claro, con tiempos y forma de pago.</span><span class="en">Send us your plans, your lot or just the idea. We help you define the project and give you a clear budget, with timelines and a payment plan.</span></p>
+      <div class="cta">
+        <a class="btn cbtn fill" href="https://wa.me/526241606039" target="_blank" rel="noopener"><span class="es">Escríbenos por WhatsApp</span><span class="en">Message us on WhatsApp</span></a>
+        <a class="btn cbtn" href="#asistente" data-bot><span class="es">Asistente virtual</span><span class="en">Virtual assistant</span></a>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><p class="k"><span class="es">Teléfono</span><span class="en">Phone</span></p><p class="v"><a href="tel:+526241606039">624 160 6039</a></p></div>
+      <div class="card"><p class="k"><span class="es">Correo</span><span class="en">Email</span></p><p class="v"><a href="mailto:nomaarquitectos@gmail.com">nomaarquitectos@gmail.com</a></p></div>
+      <div class="card"><p class="k"><span class="es">Horarios de atención</span><span class="en">Office hours</span></p>
+        <dl class="hours">
+          <dt><span class="es">Lunes a viernes</span><span class="en">Monday to Friday</span></dt><dd><span class="es">9:00 a 18:00</span><span class="en">9:00 AM – 6:00 PM</span></dd>
+          <dt><span class="es">Sábado, con cita</span><span class="en">Saturday, by appointment</span></dt><dd><span class="es">9:00 a 12:00</span><span class="en">9:00 AM – 12:00 PM</span></dd>
+          <dt><span class="es">Domingo</span><span class="en">Sunday</span></dt><dd><span class="es">Cerrado</span><span class="en">Closed</span></dd>
+        </dl></div>
+      <div class="card"><p class="k"><span class="es">Despacho</span><span class="en">Office</span></p><p class="v"><a href="https://maps.app.goo.gl/DdtNHDpn1DS3LCpv8?g_st=ac" target="_blank" rel="noopener">Cabo San Lucas, B.C.S.</a></p><p class="k" style="margin-top:12px">Instagram</p><p class="v"><a href="https://www.instagram.com/noma_arquitectos" target="_blank" rel="noopener">@noma_arquitectos</a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="NOMA">
+    <span><span class="es">NOMA Arquitectos · Cabo San Lucas, Baja California Sur</span><span class="en">NOMA Architects · Cabo San Lucas, Baja California Sur</span></span>
+    <a href="https://www.instagram.com/noma_arquitectos" target="_blank" rel="noopener">@noma_arquitectos</a>
+  </div>
+</footer>
+
+<button class="botbtn" id="botBtn" aria-controls="bot" aria-expanded="false"><img src="logo.png" alt=""><span class="es">Asistente virtual</span><span class="en">Virtual assistant</span></button>
+<section class="bot" id="bot" aria-label="Asistente virtual NOMA">
+  <header><img src="logo.png" alt=""><div><b>NOMA arquitectos</b><small><span class="es">Arquitectura, construcción y visualización en Cabo San Lucas</span><span class="en">Architecture, construction and visualization in Cabo San Lucas</span></small><small class="live"><i></i><span class="es">Asistente virtual</span><span class="en">Virtual assistant</span></small></div><button class="x" id="botX" aria-label="Cerrar">✕</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="botform" id="botForm"><textarea id="botIn" rows="1" aria-label="Mensaje"></textarea><button type="submit" id="botSend"><span class="es">Enviar</span><span class="en">Send</span></button></form>
+  <div class="botfoot"><span><span class="es">Enter para enviar · Shift + Enter para nueva línea</span><span class="en">Enter to send · Shift + Enter for a new line</span></span><button type="button" id="botReset"><span class="es">Reiniciar conversación</span><span class="en">Restart conversation</span></button></div>
+</section>
+
+<script>
+{
+const t=(es,en)=>`<span class="es">${es}</span><span class="en">${en}</span>`;
+
+const svc=[
+["Diseño arquitectónico","Architectural design","Propuestas funcionales y estéticas, adaptadas a cada cliente, que aprovechan el terreno y optimizan recursos.","Functional, refined proposals tailored to each client, making the most of every site and optimizing resources."],
+["Renders y visualizaciones 3D","3D renderings and visualizations","Imágenes del proyecto antes de construirlo: espacios, materiales, iluminación y acabados, para decidir con seguridad y evitar cambios en obra.","See the project before it is built: spaces, materials, lighting and finishes, for confident decisions and fewer changes on site."],
+["Levantamientos y evaluación de inmuebles","Property surveys and assessments","Revisamos terrenos y construcciones existentes para conocer sus condiciones reales antes de proponer.","We survey land and existing buildings to understand their actual condition before we propose."],
+["Proyectos ejecutivos y planos","Construction documents and drawings","Planos arquitectónicos, estructurales y de instalaciones con el detalle necesario para construir con orden y precisión.","Architectural, structural and MEP drawings with the detail needed for an organized, precise build."],
+["Presupuestos y estimaciones de obra","Construction budgets and cost estimates","Costos detallados según alcance, especificaciones y materiales, para tener claridad y control durante toda la obra.","Detailed costs based on scope, specifications and materials, for clarity and control throughout construction."],
+["Supervisión y gestión de obra","Construction supervision and management","Vigilamos avances, calidad, materiales y proveedores, y coordinamos cada etapa para cumplir objetivos y tiempos.","We oversee progress, quality, materials and suppliers, coordinating every stage to meet goals and timelines."],
+["Construcción y ejecución","Construction and execution","Llevamos el proyecto del plano a la realidad, coordinando recursos y equipos y cuidando cada detalle.","We take the project from plans to reality, coordinating resources and crews and caring for every detail."],
+["Remodelaciones y ampliaciones","Renovations and expansions","Transformamos espacios existentes para mejorar su funcionalidad, su estética y su valor.","We transform existing spaces to improve their function, appearance and value."],
+["Diseño de interiores y acabados","Interior design and finishes","Interiores integrales: distribución, materiales, iluminación, mobiliario y acabados con el estilo de cada cliente.","Complete interiors: layout, materials, lighting, furniture and finishes in each client's style."]];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article><h3>${t(s[0],s[1])}</h3><p>${t(s[2],s[3])}</p></article>`).join('');
+
+/* img: nombre del archivo de la foto del proyecto; vacío muestra un recuadro verde */
+const prj=[
+["p-bosques.jpg","Fraccionamiento Los Bosques","Los Bosques Residential Community","Residencial · Cabo San Lucas","Residential · Cabo San Lucas","Un fraccionamiento de casas dúplex y espacios verdes, confortable y lleno de vida.","Duplex homes and green spaces, creating a comfortable, vibrant and welcoming community."],
+["p-dunas.jpg","Centro Comercial Las Dunas","Las Dunas Shopping Center","Comercial · Los Cabos","Retail · Los Cabos","Cubiertas fluidas y texturas que reinterpretan las dunas del paisaje desértico-costero de la región.","Fluid rooflines and textures that reinterpret the dunes of the region's desert-coastal landscape."],
+["p-residencial.jpg","Fraccionamiento residencial","Residential community","Residencial · Los Cabos","Residential · Los Cabos","Entorno moderno y seguro rodeado de vegetación, con parque lineal, piscina, kioscos, áreas recreativas y plaza comercial.","A modern, secure setting surrounded by greenery, with a linear park, pool, gazebos, recreation areas and a shopping plaza."],
+["p-unifamiliar.jpg","Vivienda unifamiliar","Single-family residence","Residencial · Los Cabos","Residential · Los Cabos","Una sola planta con doble altura, luz natural, jardines, terraza y piscina.","Single story with a double-height ceiling, natural light, gardens, terrace and pool."],
+["p-jardines.jpg","Fraccionamiento Jardines del Sol","Jardines del Sol Residential Community","Residencial · Casas dúplex","Residential · Duplex homes","Casas dúplex cómodas y funcionales en un entorno residencial contemporáneo.","Comfortable, functional duplex homes in a contemporary residential setting."],
+["p-costco.jpg","Costco","Costco","Comercial","Retail","Ubicación privilegiada frente a un complejo de departamentos de lujo frente al mar.","Prime location across from a luxury oceanfront residential complex."],
+["p-carrizal.jpg","Coto El Carrizal","El Carrizal Residential Community","Residencial · El Carrizal","Residential · El Carrizal","Enfoque bioclimático, diseñado para el confort y en armonía con la flora y fauna local.","A bioclimatic approach designed for comfort, in harmony with local flora and fauna."],
+["p-departamentos.jpg","Departamentos de lujo frente al mar","Luxury oceanfront apartments","Residencial de lujo","Luxury residential","Complejo de alto confort con oficina integrada.","A high-comfort complex with a dedicated office space."],
+["p-villa.jpg","Villa de lujo frente al mar","Luxury oceanfront villa","Residencial de lujo","Luxury residential","Villa en un fraccionamiento exclusivo con edificios y amenidades de alta gama.","A villa within an exclusive community with high-end buildings and premium amenities."]];
+const ini=n=>n.split(' ').filter(w=>w.length>3).slice(0,2).map(w=>w[0]).join('');
+document.getElementById('pgrid').innerHTML=prj.map(p=>{
+  const ph=p[0]?`<img src="${p[0]}" alt="${p[1]}" loading="lazy">`:`<span class="ini">${ini(p[1])}</span>`;
+  const body=`<div class="ph">${ph}</div><span class="tag">${t(p[3],p[4])}</span><h3>${t(p[1],p[2])}</h3><p>${t(p[5],p[6])}</p>`;
+  return p[7]?`<a class="pcard" href="${p[7]}" style="text-decoration:none">${body}</a>`:`<article class="pcard">${body}</article>`}).join('');
+
+const gal=[["c-posterior.jpg","Fachada posterior y terraza","Rear facade and terrace"],["c-sala.jpg","Sala","Living room"],["c-principal.jpg","Fachada principal","Main facade"],["c-tina.jpg","Tina exterior con vista al mar","Outdoor tub with ocean view"],["c-bano.jpg","Baño principal","Main bathroom"],["c-cristal.jpg","Cancelería de piso a techo","Floor-to-ceiling glazing"],["c-regadera.jpg","Regadera y tina","Shower and tub"],["c-lavabo.jpg","Detalle de lavabos","Vanity detail"],["c-vista.jpg","Vista al atardecer","Sunset view"],["c-obra.jpg","Volumetría en obra negra","Shell construction massing"]];
+const g=document.getElementById('gal');
+g.innerHTML=gal.map(x=>`<figure class="${x[3]||''}"><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${t(x[1],x[2])}</figcaption></figure>`).join('');
+
+const pays=[["Anticipo","Down payment",30,"Preliminares, cimentación, estructura, muros","Site prep, foundations, structure, walls"],["Estimación 1","Payment 1",15,"Pisos y muros, cancelería, pérgolas","Floors and walls, glazing, pergolas"],["Estimación 2","Payment 2",15,"Muebles fijos, puertas, cubiertas de cocina","Built-ins, doors, kitchen countertops"],["Estimación 3","Payment 3",15,"Cubiertas, muebles de baño, equipamiento","Countertops, bathroom fixtures, equipment"],["Estimación 4","Payment 4",15,"Aplanados, impermeabilización, regadera","Plastering, waterproofing, shower"],["Estimación 5","Payment 5",10,"Acabados, carpintería, limpieza","Finishes, carpentry, cleaning"]];
+document.getElementById('bar').innerHTML=pays.map(p=>`<div style="width:${p[2]}%">${p[2]}%</div>`).join('');
+document.getElementById('paylist').innerHTML=pays.map(p=>`<div><b>${t(p[0],p[1])}</b>${t(p[3],p[4])}</div>`).join('');
+
+const steps=[["Análisis del proyecto","Project analysis","Revisamos planos, renders y acabados, y señalamos lo que falta.","We review plans, renderings and finishes, and flag what is missing."],["Catálogo de conceptos","Line-item catalog","Cada trabajo con su unidad, cantidad y precio unitario.","Every task with its unit, quantity and unit price."],["Programa de obra","Construction schedule","Las actividades ordenadas en el tiempo, con su duración.","Activities laid out over time, with their duration."],["Presupuesto base","Base budget","El costo total de la obra, organizado por partidas.","The total construction cost, organized by trade."],["Alcance gráfico","Graphic scope","Qué incluye el contrato y qué queda fuera, dibujado sobre los planos.","What the contract includes and excludes, marked on the plans."],["Estimaciones","Progress payments","Pagos por avance, para pagar solo lo construido.","Payments by progress, so you only pay for what is built."],["Cronograma","Timeline","La guía para seguir la obra semana a semana hasta la entrega.","The guide to follow the build week by week until handover."]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><div><b>${t(s[0],s[1])}</b><span>${t(s[2],s[3])}</span></div></li>`).join('');
+
+/* img: archivo de la foto de cada arquitecto */
+const team=[
+["t-danna.jpg","Danna Paola González Inzunza","Directora general y fundadora","CEO & founder"],
+["t-krystal.jpg","Krystal Alejandra Cruz Astorga","Directora de arquitectura","Director of architecture"],
+["t-francisco.jpg","Francisco Antonio Loredo Quiñónez","Director de proyectos, renderizado y soporte técnico","Project director, rendering and technical support"],
+["t-angel.jpg","Ángel Rodolfo Márquez Güereña","Diseño de interiores","Interior design"],
+["t-jesus.jpg","Jesús Abraham Bórquez Juárez","Administración","Administration"]];
+const ti=n=>{const w=n.split(' ');return w[0][0]+w[w.length-2][0]};
+document.getElementById('team').innerHTML=team.map(m=>`<div><div class="ph">${m[0]?`<img src="${m[0]}" alt="${m[1]}" loading="lazy">`:`<span class="ini">${ti(m[1])}</span>`}</div><h3>${m[1]}</h3><span class="role">${t(m[2],m[3])}</span><small>${t('Arquitecto','Architect')}</small></div>`).join('');
+const groupOn=false; document.getElementById('group').hidden=!groupOn;
+
+const root=document.documentElement,bES=document.getElementById('bES'),bEN=document.getElementById('bEN');
+const setLang=l=>{root.dataset.lang=l;root.lang=l;bES.setAttribute('aria-pressed',l==='es');bEN.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('noma-lang',l)}catch(e){}};
+bES.addEventListener('click',()=>setLang('es'));bEN.addEventListener('click',()=>setLang('en'));
+let saved=null;try{saved=localStorage.getItem('noma-lang')}catch(e){}
+setLang(location.hash==='#en'?'en':(saved||'es'));
+
+const head=document.getElementById('top');
+const onScroll=()=>head.classList.toggle('solid',window.scrollY>60);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+const step=d=>{const f=g.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:400;g.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+<script>
+{
+const AG='https://claude.ai/artifact/WPh8PCqbucAyYmbNrhMtKc';
+const WA='https://wa.me/526241606039';
+const MAP='https://maps.app.goo.gl/DdtNHDpn1DS3LCpv8?g_st=ac';
+const L=()=>document.documentElement.dataset.lang==='en'?'en':'es';
+const a=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+const K=[
+{k:['alcance','grafico','gráfico','scope','graphic'],es:`Aquí puedes ver el alcance gráfico de la Casita Rolling Hills, con lo que incluye el contrato marcado sobre los planos: ${a(AG,'Ver alcance gráfico')}.`,en:`Here is the graphic scope for Casita Rolling Hills, showing what the contract includes on the plans: ${a(AG,'View graphic scope')}.`},
+{k:['rolling','casita','hills'],es:`Casita Rolling Hills es una casa de un nivel de 144.9 m², con muros de piedra, pérgolas y dos terrazas. Hicimos su presupuesto, programa de obra y estimaciones. Puedes ver ${a(AG,'su alcance gráfico')} o la <a href="#rolling-hills">galería de renders</a>.`,en:`Casita Rolling Hills is a 144.9 m² single-story home with stone walls, pergolas and two terraces. We prepared its budget, schedule and progress payments. See ${a(AG,'its graphic scope')} or the <a href="#rolling-hills">rendering gallery</a>.`},
+{k:['cotiz','precio','costo','cuanto','cuánto','presupuesto','quote','price','cost','budget'],es:`Con gusto te cotizamos. Mándanos tus planos, tu terreno o tu idea por ${a(WA,'WhatsApp')} (624 160 6039) o a nomaarquitectos@gmail.com, y te damos un presupuesto con tiempos y forma de pago.`,en:`We'd be glad to quote your project. Send your plans, lot or idea on ${a(WA,'WhatsApp')} (+52 624 160 6039) or to nomaarquitectos@gmail.com, and we'll send a budget with timeline and payment plan.`},
+{k:['servicio','hacen','ofrecen','service','offer'],es:'Hacemos diseño arquitectónico, renders 3D, levantamientos, proyectos ejecutivos y planos, presupuestos y estimaciones, supervisión y construcción de obra, remodelaciones y diseño de interiores. <a href="#servicios">Ver servicios</a>.',en:'We offer architectural design, 3D renderings, surveys, construction documents, budgets and cost estimates, supervision and construction, renovations and interior design. <a href="#servicios">See services</a>.'},
+{k:['render','3d','visualiz'],es:'Hacemos renders y visualizaciones 3D para que veas tu proyecto antes de construirlo: espacios, materiales, iluminación y acabados.',en:'We create 3D renderings so you can see your project before it is built: spaces, materials, lighting and finishes.'},
+{k:['proyecto','trabajo','portafolio','project','work','portfolio'],es:'Entre nuestros proyectos están Los Bosques, Centro Comercial Las Dunas, Jardines del Sol, Coto El Carrizal, una vivienda unifamiliar y residencias de lujo frente al mar. <a href="#proyectos">Ver proyectos</a>.',en:'Our work includes Los Bosques, Las Dunas Shopping Center, Jardines del Sol, El Carrizal, a single-family home and luxury oceanfront residences. <a href="#proyectos">See projects</a>.'},
+{k:['horario','hora','abren','abierto','hours','open'],es:'Atendemos de lunes a viernes de 9:00 a 18:00, y los sábados de 9:00 a 12:00 solo con cita. Los domingos está cerrado.',en:'We are open Monday to Friday, 9:00 AM to 6:00 PM, and Saturday 9:00 AM to 12:00 PM by appointment. Closed on Sundays.'},
+{k:['donde','dónde','ubica','direccion','dirección','despacho','oficina','where','address','office','location'],es:`Estamos en Cabo San Lucas, B.C.S. ${a(MAP,'Ver ubicación en Google Maps')}.`,en:`We are in Cabo San Lucas, B.C.S. ${a(MAP,'Open in Google Maps')}.`},
+{k:['equipo','quien','quién','arquitect','team','who'],es:'Somos cinco arquitectos: Danna Paola González (directora general y fundadora), Krystal Cruz (directora de arquitectura), Francisco Loredo (director de proyectos), Ángel Márquez (diseño de interiores) y Jesús Bórquez (administración). <a href="#equipo">Conócenos</a>.',en:'We are five architects: Danna Paola González (CEO & founder), Krystal Cruz (director of architecture), Francisco Loredo (project director), Ángel Márquez (interior design) and Jesús Bórquez (administration). <a href="#equipo">Meet us</a>.'},
+{k:['contact','telefono','teléfono','whatsapp','correo','mail','phone','llamar'],es:`Escríbenos por ${a(WA,'WhatsApp')} o llámanos al 624 160 6039. Correo: nomaarquitectos@gmail.com. Instagram: ${a('https://www.instagram.com/noma_arquitectos','@noma_arquitectos')}.`,en:`Message us on ${a(WA,'WhatsApp')} or call +52 624 160 6039. Email: nomaarquitectos@gmail.com. Instagram: ${a('https://www.instagram.com/noma_arquitectos','@noma_arquitectos')}.`},
+{k:['estimaci','pago','anticipo','payment'],es:'Trabajamos con un anticipo del 30% y estimaciones contra avance de obra, para que pagues solo lo construido.',en:'We work with a 30% down payment and progress payments tied to construction, so you only pay for what is built.'},
+{k:['remodel','ampliac','renov'],es:'Sí hacemos remodelaciones y ampliaciones: analizamos tu inmueble y proponemos cómo mejorar su funcionalidad, estética y valor.',en:'Yes, we do renovations and expansions: we assess your property and propose how to improve its function, look and value.'},
+{k:['hola','buen','hi','hello'],es:'¡Hola! ¿En qué te puedo ayudar?',en:'Hi! How can I help you?'}];
+const GREET={es:'¡Hola! Somos NOMA arquitectos. Puedo orientarte sobre diseño arquitectónico, construcción, renders y nuestros proyectos. Si tienes una idea, un terreno o un proyecto en marcha, cuéntame un poco y te ayudaré a identificar el siguiente paso.',en:"Hi! We are NOMA architects. I can help with architectural design, construction, renderings and our projects. If you have an idea, a lot or a project underway, tell me a little and I'll help you find the next step."};
+const FALL={es:`No estoy seguro de haber entendido. Puedo ayudarte con servicios, proyectos, cotizaciones, horarios o el alcance gráfico de la Casita Rolling Hills. Para algo más específico, escríbenos por ${a(WA,'WhatsApp')}.`,en:`I'm not sure I understood. I can help with services, projects, quotes, hours or the Casita Rolling Hills graphic scope. For anything else, message us on ${a(WA,'WhatsApp')}.`};
+const CH={es:['Alcance gráfico Rolling Hills','Servicios','Cotizar mi proyecto','Horarios','Ubicación'],en:['Rolling Hills graphic scope','Services','Get a quote','Office hours','Location']};
+const msgs=document.getElementById('msgs'),chips=document.getElementById('chips'),bot=document.getElementById('bot'),btn=document.getElementById('botBtn');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const add=(html,who)=>{const d=document.createElement('div');d.className='m '+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const answer=q=>{const n=norm(q);const hit=K.find(r=>r.k.some(k=>n.includes(norm(k))));return hit?hit[L()]:FALL[L()]};
+const linkify=t=>esc(t).replace(/https:\/\/[^\s<)]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const CTX=`Eres el asistente virtual del despacho NOMA arquitectos, en Cabo San Lucas, Baja California Sur, México. Respondes en el idioma del visitante (español o inglés), con calidez y profesionalismo, en mensajes breves (máximo 4 a 6 oraciones). Orientas sobre diseño arquitectónico, construcción, renders y proyectos, y ayudas al visitante a identificar su siguiente paso. Si te dan una idea, terreno o proyecto, haz 1 o 2 preguntas útiles (ubicación, m², presupuesto aproximado, tiempos) y luego invita a cotizar por WhatsApp. No inventes precios, plazos ni datos que no estén aquí; si no sabes algo, dilo y manda a WhatsApp. Escribe los enlaces completos tal cual, sin formato markdown de enlaces.
+DATOS DE NOMA:
+- Servicios: diseño arquitectónico; renders y visualizaciones 3D; levantamientos y evaluación de inmuebles; proyectos ejecutivos y planos (arquitectónicos, estructurales, instalaciones); presupuestos y estimaciones de obra; supervisión y gestión de obra; construcción y ejecución; remodelaciones y ampliaciones; diseño de interiores y acabados.
+- Proceso de presupuesto: análisis del proyecto, catálogo de conceptos, programa de obra, presupuesto base, alcance gráfico, estimaciones, cronograma. Pagos: anticipo del 30% y estimaciones contra avance de obra.
+- Proyectos: Fraccionamiento Los Bosques (casas dúplex, parque lineal, piscina, kioscos, plaza comercial, Cabo San Lucas); Centro Comercial Las Dunas (cubiertas fluidas inspiradas en dunas, Los Cabos); fraccionamiento residencial con parque lineal y piscina; vivienda unifamiliar de una planta con doble altura, jardín, terraza y piscina; Fraccionamiento Jardines del Sol (dúplex); Costco frente a complejo de lujo frente al mar; Coto El Carrizal (bioclimático); departamentos de lujo frente al mar con oficina; villa de lujo frente al mar.
+- Casita Rolling Hills: casa de un nivel de 144.9 m², muros de piedra, pérgolas de madera, 2 terrazas con cocina exterior; NOMA hizo presupuesto, programa de obra y estimaciones. Su ALCANCE GRÁFICO está en: ${AG} . Siempre que pidan el alcance gráfico de Rolling Hills (o de la casita), da exactamente ese enlace.
+- Equipo: Danna Paola González Inzunza (directora general y fundadora), Krystal Alejandra Cruz Astorga (directora de arquitectura), Francisco Antonio Loredo Quiñónez (director de proyectos, renderizado y soporte técnico), Ángel Rodolfo Márquez Güereña (diseño de interiores), Jesús Abraham Bórquez Juárez (administración). Todos arquitectos.
+- Contacto: WhatsApp y teléfono 624 160 6039 (${WA}); correo nomaarquitectos@gmail.com; Instagram @noma_arquitectos; ubicación: ${MAP}
+- Horario: lunes a viernes 9:00 a 18:00; sábado 9:00 a 12:00 solo con cita; domingo cerrado.`;
+let hist=[],busy=false,ai;
+(window.claude?.use?.('sample')??Promise.resolve(null)).then(x=>{ai=x}).catch(()=>{ai=null});
+const send=document.getElementById('botSend');
+const ask=async q=>{q=q.trim();if(!q||busy)return;add(esc(q),'u');
+  const n=norm(q);const ag=['alcance','grafico','scope','graphic'].some(k=>n.includes(k));
+  if(!ai||ag){setTimeout(()=>add(answer(q),'b'),250);hist.push({role:'user',content:q},{role:'assistant',content:answer(q).replace(/<[^>]+>/g,'')});return}
+  busy=true;send.disabled=true;
+  const d=document.createElement('div');d.className='m b typing';d.textContent=L()==='en'?'Writing…':'Escribiendo…';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  const convo=hist.slice(-12).concat([{role:'user',content:q}]);
+  const input=[{role:'user',content:CTX+'\n\n(Inicio de la conversación con el visitante. Responde solo como el asistente.)'},{role:'assistant',content:GREET[L()]}].concat(convo);
+  try{const r=await ai(input,{cache:false,modelTier:'quick',onText:({text})=>{d.classList.remove('typing');d.innerHTML=linkify(text);msgs.scrollTop=msgs.scrollHeight}});
+    d.classList.remove('typing');d.innerHTML=linkify(r.text);hist.push({role:'user',content:q},{role:'assistant',content:r.text});
+  }catch(e){if(e&&e.code==='not_granted')ai=null;d.classList.remove('typing');d.innerHTML=answer(q)}
+  busy=false;send.disabled=false;msgs.scrollTop=msgs.scrollHeight};
+const drawChips=()=>{chips.innerHTML=CH[L()].map(c=>`<button type="button">${c}</button>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+let started=false;
+const open=()=>{bot.classList.add('open');btn.hidden=true;btn.setAttribute('aria-expanded','true');if(!started){add(GREET[L()],'b');started=true}drawChips();document.getElementById('botIn').focus()};
+const close=()=>{bot.classList.remove('open');btn.hidden=false;btn.setAttribute('aria-expanded','false');btn.focus()};
+btn.addEventListener('click',open);document.getElementById('botX').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bot.classList.contains('open'))close()});
+document.querySelectorAll('a[data-bot]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();open()}));
+document.getElementById('bES').addEventListener('click',drawChips);document.getElementById('bEN').addEventListener('click',drawChips);
+const tin=document.getElementById('botIn');
+document.getElementById('botForm').addEventListener('submit',e=>{e.preventDefault();ask(tin.value);tin.value='';tin.style.height=''});
+tin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(tin.value);tin.value='';tin.style.height=''}});
+tin.addEventListener('input',()=>{tin.style.height='';tin.style.height=Math.min(tin.scrollHeight,120)+'px'});
+document.getElementById('botReset').addEventListener('click',()=>{if(busy)return;hist=[];msgs.innerHTML='';add(GREET[L()],'b');tin.focus()});
+const ph=()=>{document.getElementById('botIn').placeholder=L()==='en'?'Type your message…':'Escribe tu mensaje aquí…'};ph();
+document.getElementById('bES').addEventListener('click',ph);document.getElementById('bEN').addEventListener('click',ph);
+if(location.hash==='#asistente')open();
+}
+</script>
+</body>
+</html>
